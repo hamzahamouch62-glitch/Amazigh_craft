@@ -1,0 +1,16 @@
+:root {
+  --creme: #F5F0E6;
+  --creme-fonce: #EDE4D3;
+  --terracotta: #8B4D32;
+  --terracotta-fonce: #6F3C26;
+  --vert: #354C3C;
+  --or: #D6B77A;
+  --blanc: #FFFFFF;
+  --texte: #333333;
+  --bordure: #E5DED2;
+  --erreur: #B3261E;
+  --police-titre: 'Playfair Display', Georgia, serif;
+  --police-texte: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --rayon: 14px;
+  --largeur: 1200px;
+}
