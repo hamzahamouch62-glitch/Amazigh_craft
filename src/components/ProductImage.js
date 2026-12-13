@@ -1,4 +1,8 @@
-function ProductImage({ categorie, nom }) {
+function ProductImage({ image, categorie, nom }) {
+  if (image) {
+    return <img src={image} alt={nom} className="illustration" />;
+  }
+
   const illustrations = {
     Poterie: (
       <>

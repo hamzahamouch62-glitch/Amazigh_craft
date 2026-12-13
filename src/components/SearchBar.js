@@ -1,4 +1,8 @@
+import { useLanguage } from '../context/LanguageContext';
+
 function SearchBar({ valeur, onChange }) {
+  const { t } = useLanguage();
+
   return (
     <div className="recherche">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -9,8 +13,8 @@ function SearchBar({ valeur, onChange }) {
         type="text"
         value={valeur}
         onChange={onChange}
-        placeholder="Rechercher un produit…"
-        aria-label="Rechercher un produit"
+        placeholder={t.shop.searchPlaceholder}
+        aria-label={t.shop.searchAria}
       />
     </div>
   );

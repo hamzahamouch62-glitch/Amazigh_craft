@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
+import { LanguageProvider } from './context/LanguageContext';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -20,9 +21,18 @@ function lirePanierSauvegarde() {
   }
 }
 
+function lireLangueSauvegardee() {
+  try {
+    const sauvegarde = localStorage.getItem('amazigh-craft-langue');
+    return ['FR', 'EN', 'AR'].includes(sauvegarde) ? sauvegarde : 'FR';
+  } catch (erreur) {
+    return 'FR';
+  }
+}
+
 function App() {
   const [panier, setPanier] = useState(lirePanierSauvegarde);
-  const [langue, setLangue] = useState('FR');
+  const [langue, setLangue] = useState(lireLangueSauvegardee);
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
@@ -36,6 +46,11 @@ function App() {
   useEffect(() => {
     document.documentElement.lang = langue.toLowerCase();
     document.documentElement.dir = langue === 'AR' ? 'rtl' : 'ltr';
+    try {
+      localStorage.setItem('amazigh-craft-langue', langue);
+    } catch (erreur) {
+      console.error(erreur);
+    }
   }, [langue]);
 
   useEffect(() => {
@@ -81,8 +96,9 @@ function App() {
   const total = sousTotal + livraison;
 
   return (
-    <div className="App">
-      <Header nombreArticles={nombreArticles} langue={langue} setLangue={setLangue} />
+    <LanguageProvider langue={langue} setLangue={setLangue}>
+      <div className="App">
+        <Header nombreArticles={nombreArticles} langue={langue} setLangue={setLangue} />
       <main className="contenu-principal">
         <Routes>
           <Route path="/" element={<Home />} />
@@ -119,8 +135,9 @@ function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      <Footer />
-    </div>
+        <Footer />
+      </div>
+    </LanguageProvider>
   );
 }
 

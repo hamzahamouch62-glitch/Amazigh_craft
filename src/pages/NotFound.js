@@ -1,12 +1,15 @@
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext';
 
 function NotFound() {
+  const { t } = useLanguage();
+
   return (
     <div className="conteneur vide">
-      <h1>404 - Page non trouvée</h1>
-      <p>Désolé, la page que vous cherchez n’existe pas.</p>
+      <h1>{t.notFound.title}</h1>
+      <p>{t.notFound.desc}</p>
       <Link to="/" className="btn btn-primaire">
-        Retour à l’accueil
+        {t.notFound.backHome}
       </Link>
     </div>
   );

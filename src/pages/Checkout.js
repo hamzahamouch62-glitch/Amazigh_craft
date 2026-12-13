@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import FormField from '../components/FormField';
 import OrderSummary from '../components/OrderSummary';
-
-const pays = ['Maroc', 'France', 'Espagne', 'Belgique', 'Autre'];
+import { useLanguage } from '../context/LanguageContext';
+import { countryLabels } from '../data/translations';
 
 const donneesInitiales = {
   prenom: '',
@@ -17,37 +17,39 @@ const donneesInitiales = {
   paiement: 'livraison'
 };
 
-const validateForm = (data) => {
+const validateForm = (data, err) => {
   const tempErrors = {};
 
-  if (!data.prenom.trim()) tempErrors.prenom = 'Le prénom est requis.';
-  if (!data.nom.trim()) tempErrors.nom = 'Le nom est requis.';
+  if (!data.prenom.trim()) tempErrors.prenom = err.firstName;
+  if (!data.nom.trim()) tempErrors.nom = err.lastName;
 
   if (!data.email.trim()) {
-    tempErrors.email = 'L’e-mail est requis.';
+    tempErrors.email = err.emailReq;
   } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
-    tempErrors.email = 'Format invalide.';
+    tempErrors.email = err.emailInvalid;
   }
 
   if (!data.telephone.trim()) {
-    tempErrors.telephone = 'Le téléphone est requis.';
+    tempErrors.telephone = err.phoneReq;
   } else if (!/^\+?[0-9\s]{8,15}$/.test(data.telephone)) {
-    tempErrors.telephone = 'Numéro invalide (8 à 15 chiffres).';
+    tempErrors.telephone = err.phoneInvalid;
   }
 
-  if (!data.ville.trim()) tempErrors.ville = 'La ville est requise.';
-  if (!data.adresse.trim()) tempErrors.adresse = 'L’adresse est requise.';
+  if (!data.ville.trim()) tempErrors.ville = err.city;
+  if (!data.adresse.trim()) tempErrors.adresse = err.address;
 
   if (!data.codePostal.trim()) {
-    tempErrors.codePostal = 'Le code postal est requis.';
+    tempErrors.codePostal = err.postalReq;
   } else if (!/^[0-9]{4,6}$/.test(data.codePostal)) {
-    tempErrors.codePostal = 'Code postal invalide.';
+    tempErrors.codePostal = err.postalInvalid;
   }
 
   return tempErrors;
 };
 
 function Checkout({ panier, sousTotal, livraison, total, viderPanier }) {
+  const { langue, t } = useLanguage();
+  const pays = countryLabels[langue] || countryLabels.FR;
   const [formData, setFormData] = useState(donneesInitiales);
   const [errors, setErrors] = useState({});
   const [commande, setCommande] = useState(null);
@@ -62,7 +64,7 @@ function Checkout({ panier, sousTotal, livraison, total, viderPanier }) {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    const validationResults = validateForm(formData);
+    const validationResults = validateForm(formData, t.checkout.errors);
     setErrors(validationResults);
 
     if (Object.keys(validationResults).length === 0) {
@@ -75,12 +77,12 @@ function Checkout({ panier, sousTotal, livraison, total, viderPanier }) {
   if (commande) {
     return (
       <div className="conteneur confirmation">
-        <h1>Merci pour votre commande !</h1>
-        <p>Un récapitulatif de démonstration serait envoyé à {commande.email}.</p>
-        <p className="numero-commande">Numéro de commande : {commande.numero}</p>
-        <p className="note">Simulation uniquement. Aucun paiement réel n’a été effectué.</p>
+        <h1>{t.checkout.thankYou}</h1>
+        <p>{t.checkout.demoEmailSent} {commande.email}.</p>
+        <p className="numero-commande">{t.checkout.orderNumber} {commande.numero}</p>
+        <p className="note">{t.checkout.simulationNote}</p>
         <Link to="/boutique" className="btn btn-primaire">
-          Continuer mes achats
+          {t.cart.continueShopping}
         </Link>
       </div>
     );
@@ -89,10 +91,10 @@ function Checkout({ panier, sousTotal, livraison, total, viderPanier }) {
   if (panier.length === 0) {
     return (
       <div className="conteneur vide">
-        <h1>Finaliser la commande</h1>
-        <p>Votre panier est vide. Ajoutez des produits avant de passer commande.</p>
+        <h1>{t.checkout.title}</h1>
+        <p>{t.checkout.emptyDesc}</p>
         <Link to="/boutique" className="btn btn-primaire">
-          Continuer mes achats
+          {t.cart.continueShopping}
         </Link>
       </div>
     );
@@ -102,33 +104,33 @@ function Checkout({ panier, sousTotal, livraison, total, viderPanier }) {
     <div className="page-commande">
       <div className="conteneur">
         <div className="titre-page">
-          <h1>Finaliser la commande</h1>
+          <h1>{t.checkout.title}</h1>
         </div>
 
         <form className="commande-grille" onSubmit={handleSubmit} noValidate>
           <div className="commande-champs">
             <section className="groupe">
-              <h2>Informations personnelles</h2>
+              <h2>{t.checkout.personalInfo}</h2>
               <div className="champs-2">
-                <FormField label="Prénom" name="prenom" value={formData.prenom} error={errors.prenom} onChange={handleChange} />
-                <FormField label="Nom" name="nom" value={formData.nom} error={errors.nom} onChange={handleChange} />
-                <FormField label="E-mail" name="email" type="email" value={formData.email} error={errors.email} onChange={handleChange} />
-                <FormField label="Téléphone" name="telephone" type="tel" value={formData.telephone} error={errors.telephone} onChange={handleChange} />
+                <FormField label={t.checkout.firstName} name="prenom" value={formData.prenom} error={errors.prenom} onChange={handleChange} />
+                <FormField label={t.checkout.lastName} name="nom" value={formData.nom} error={errors.nom} onChange={handleChange} />
+                <FormField label={t.checkout.email} name="email" type="email" value={formData.email} error={errors.email} onChange={handleChange} />
+                <FormField label={t.checkout.phone} name="telephone" type="tel" value={formData.telephone} error={errors.telephone} onChange={handleChange} />
               </div>
             </section>
 
             <section className="groupe">
-              <h2>Adresse de livraison</h2>
+              <h2>{t.checkout.shippingAddress}</h2>
               <div className="champs-2">
-                <FormField label="Pays" name="pays" value={formData.pays} onChange={handleChange} options={pays} />
-                <FormField label="Ville" name="ville" value={formData.ville} error={errors.ville} onChange={handleChange} />
-                <FormField label="Adresse" name="adresse" value={formData.adresse} error={errors.adresse} onChange={handleChange} />
-                <FormField label="Code postal" name="codePostal" value={formData.codePostal} error={errors.codePostal} onChange={handleChange} />
+                <FormField label={t.checkout.country} name="pays" value={formData.pays} onChange={handleChange} options={pays} />
+                <FormField label={t.checkout.city} name="ville" value={formData.ville} error={errors.ville} onChange={handleChange} />
+                <FormField label={t.checkout.address} name="adresse" value={formData.adresse} error={errors.adresse} onChange={handleChange} />
+                <FormField label={t.checkout.postalCode} name="codePostal" value={formData.codePostal} error={errors.codePostal} onChange={handleChange} />
               </div>
             </section>
 
             <section className="groupe">
-              <h2>Mode de paiement (simulé)</h2>
+              <h2>{t.checkout.paymentMethod}</h2>
               <label className={formData.paiement === 'livraison' ? 'option-paiement choisie' : 'option-paiement'}>
                 <input
                   type="radio"
@@ -137,7 +139,7 @@ function Checkout({ panier, sousTotal, livraison, total, viderPanier }) {
                   checked={formData.paiement === 'livraison'}
                   onChange={handleChange}
                 />
-                Paiement à la livraison
+                {t.checkout.cashOnDelivery}
               </label>
               <label className={formData.paiement === 'carte' ? 'option-paiement choisie' : 'option-paiement'}>
                 <input
@@ -147,22 +149,22 @@ function Checkout({ panier, sousTotal, livraison, total, viderPanier }) {
                   checked={formData.paiement === 'carte'}
                   onChange={handleChange}
                 />
-                Carte bancaire (simulée)
+                {t.checkout.cardSimulated}
               </label>
             </section>
           </div>
 
           <OrderSummary
-            titre="Votre commande"
+            titre={t.checkout.orderSummary}
             articles={panier}
             sousTotal={sousTotal}
             livraison={livraison}
             total={total}
           >
             <button type="submit" className="btn btn-primaire btn-plein">
-              Confirmer la commande
+              {t.checkout.confirmOrder}
             </button>
-            <p className="note">Simulation uniquement. Aucun paiement réel n’est effectué.</p>
+            <p className="note">{t.checkout.simulationNote}</p>
           </OrderSummary>
         </form>
       </div>

@@ -4,6 +4,7 @@ import SearchBar from '../components/SearchBar';
 import CategoryChips from '../components/CategoryChips';
 import ProductCard from '../components/ProductCard';
 import { categories, produits } from '../data/products';
+import { useLanguage } from '../context/LanguageContext';
 
 const materiaux = [...new Set(produits.map((produit) => produit.materiau))];
 
@@ -16,6 +17,7 @@ function correspondAuPrix(prix, tranche) {
 
 function Shop() {
   const location = useLocation();
+  const { langue, t, trCategory, trProduct } = useLanguage();
   const [recherche, setRecherche] = useState('');
   const [categorie, setCategorie] = useState(
     location.state && location.state.categorie ? location.state.categorie : 'Tous'
@@ -25,14 +27,18 @@ function Shop() {
   const [tri, setTri] = useState('defaut');
 
   const produitsFiltres = produits
-    .filter((produit) => produit.nom.toLowerCase().includes(recherche.trim().toLowerCase()))
+    .filter((produit) => {
+      const nomTraduit = trProduct(produit).nom.toLowerCase();
+      const q = recherche.trim().toLowerCase();
+      return nomTraduit.includes(q) || produit.nom.toLowerCase().includes(q);
+    })
     .filter((produit) => categorie === 'Tous' || produit.categorie === categorie)
     .filter((produit) => correspondAuPrix(produit.prix, prix))
     .filter((produit) => materiau === 'Tous' || produit.materiau === materiau)
     .sort((a, b) => {
       if (tri === 'prix-croissant') return a.prix - b.prix;
       if (tri === 'prix-decroissant') return b.prix - a.prix;
-      if (tri === 'nom') return a.nom.localeCompare(b.nom, 'fr');
+      if (tri === 'nom') return trProduct(a).nom.localeCompare(trProduct(b).nom, langue.toLowerCase());
       return a.id - b.id;
     });
 
@@ -48,8 +54,8 @@ function Shop() {
     <div className="page-boutique">
       <div className="conteneur">
         <div className="titre-page">
-          <h1>Boutique</h1>
-          <p>Parcourez nos créations artisanales et trouvez la pièce qui vous ressemble.</p>
+          <h1>{t.shop.title}</h1>
+          <p>{t.shop.subtitle}</p>
         </div>
 
         <SearchBar valeur={recherche} onChange={(e) => setRecherche(e.target.value)} />
@@ -60,12 +66,12 @@ function Shop() {
             className="champ-saisie filtre"
             value={categorie}
             onChange={(e) => setCategorie(e.target.value)}
-            aria-label="Catégorie"
+            aria-label={t.shop.categoryAria}
           >
-            <option value="Tous">Catégorie : toutes</option>
+            <option value="Tous">{t.shop.categoryAll}</option>
             {categories.map((nom) => (
               <option key={nom} value={nom}>
-                {nom}
+                {trCategory(nom)}
               </option>
             ))}
           </select>
@@ -74,47 +80,48 @@ function Shop() {
             className="champ-saisie filtre"
             value={prix}
             onChange={(e) => setPrix(e.target.value)}
-            aria-label="Prix"
+            aria-label={t.shop.priceAria}
           >
-            <option value="tous">Prix : tous</option>
-            <option value="moins500">Moins de 500 MAD</option>
-            <option value="500-1000">500 à 1 000 MAD</option>
-            <option value="plus1000">Plus de 1 000 MAD</option>
+            <option value="tous">{t.shop.priceAll}</option>
+            <option value="moins500">{t.shop.priceUnder500}</option>
+            <option value="500-1000">{t.shop.price500to1000}</option>
+            <option value="plus1000">{t.shop.priceOver1000}</option>
           </select>
 
           <select
             className="champ-saisie filtre"
             value={materiau}
             onChange={(e) => setMateriau(e.target.value)}
-            aria-label="Matériau"
+            aria-label={t.shop.materialAria}
           >
-            <option value="Tous">Matériau : tous</option>
+            <option value="Tous">{t.shop.materialAll}</option>
             {materiaux.map((nom) => (
               <option key={nom} value={nom}>
-                {nom}
+                {trProduct(produits.find((p) => p.materiau === nom)).materiau}
               </option>
             ))}
           </select>
 
           <button type="button" className="btn btn-secondaire" onClick={reinitialiserFiltres}>
-            Réinitialiser les filtres
+            {t.shop.resetFilters}
           </button>
         </div>
 
         <div className="barre-resultats">
           <p>
-            {produitsFiltres.length} produit{produitsFiltres.length > 1 ? 's' : ''}
+            {produitsFiltres.length}{' '}
+            {produitsFiltres.length > 1 ? t.shop.productPlural : t.shop.productSingular}
           </p>
           <select
             className="champ-saisie filtre"
             value={tri}
             onChange={(e) => setTri(e.target.value)}
-            aria-label="Trier par"
+            aria-label={t.shop.sortAria}
           >
-            <option value="defaut">Trier par : pertinence</option>
-            <option value="prix-croissant">Prix croissant</option>
-            <option value="prix-decroissant">Prix décroissant</option>
-            <option value="nom">Nom (A à Z)</option>
+            <option value="defaut">{t.shop.sortDefault}</option>
+            <option value="prix-croissant">{t.shop.sortPriceAsc}</option>
+            <option value="prix-decroissant">{t.shop.sortPriceDesc}</option>
+            <option value="nom">{t.shop.sortName}</option>
           </select>
         </div>
 
@@ -126,10 +133,10 @@ function Shop() {
           </div>
         ) : (
           <div className="vide">
-            <h2>Aucun résultat</h2>
-            <p>Aucun produit ne correspond à votre recherche. Modifiez votre saisie ou vos filtres.</p>
+            <h2>{t.shop.noResultsTitle}</h2>
+            <p>{t.shop.noResultsDesc}</p>
             <button type="button" className="btn btn-primaire" onClick={reinitialiserFiltres}>
-              Réinitialiser les filtres
+              {t.shop.resetFilters}
             </button>
           </div>
         )}

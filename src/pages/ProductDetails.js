@@ -5,10 +5,12 @@ import ProductCard from '../components/ProductCard';
 import QuantitySelector from '../components/QuantitySelector';
 import { produits } from '../data/products';
 import { formatMAD } from '../utils/format';
+import { useLanguage } from '../context/LanguageContext';
 
 function ProductDetails({ ajouterAuPanier }) {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { t, trCategory, trProduct } = useLanguage();
   const [quantite, setQuantite] = useState(1);
 
   useEffect(() => {
@@ -20,14 +22,16 @@ function ProductDetails({ ajouterAuPanier }) {
   if (!produit) {
     return (
       <div className="conteneur vide">
-        <h1>Produit introuvable</h1>
-        <p>Ce produit n’existe pas ou n’est plus disponible.</p>
+        <h1>{t.product.notFoundTitle}</h1>
+        <p>{t.product.notFoundDesc}</p>
         <Link to="/boutique" className="btn btn-primaire">
-          Retour à la boutique
+          {t.product.backToShop}
         </Link>
       </div>
     );
   }
+
+  const produitTraduit = trProduct(produit);
 
   const similaires = produits
     .filter((element) => element.id !== produit.id)
@@ -42,29 +46,29 @@ function ProductDetails({ ajouterAuPanier }) {
   return (
     <div className="page-produit">
       <div className="conteneur">
-        <nav className="fil-ariane" aria-label="Fil d’Ariane">
-          <Link to="/">Accueil</Link> &gt; <Link to="/boutique">Boutique</Link> &gt; <span>{produit.nom}</span>
+        <nav className="fil-ariane" aria-label={t.product.breadcrumbAria}>
+          <Link to="/">{t.nav.home}</Link> &gt; <Link to="/boutique">{t.nav.shop}</Link> &gt; <span>{produitTraduit.nom}</span>
         </nav>
 
         <div className="fiche-grille">
           <div className="fiche-visuel">
-            <ProductImage categorie={produit.categorie} nom={produit.nom} />
+            <ProductImage image={produit.image} categorie={produit.categorie} nom={produitTraduit.nom} />
           </div>
 
           <div className="fiche-infos">
-            <span className="etiquette">{produit.categorie}</span>
-            <h1>{produit.nom}</h1>
+            <span className="etiquette">{trCategory(produit.categorie)}</span>
+            <h1>{produitTraduit.nom}</h1>
             <p className="prix prix-grand">{formatMAD(produit.prix)}</p>
-            <p>{produit.description}</p>
+            <p>{produitTraduit.description}</p>
 
             <dl className="meta">
               <div>
-                <dt>Matériau</dt>
-                <dd>{produit.materiau}</dd>
+                <dt>{t.product.material}</dt>
+                <dd>{produitTraduit.materiau}</dd>
               </div>
               <div>
-                <dt>Origine</dt>
-                <dd>{produit.origine}</dd>
+                <dt>{t.product.origin}</dt>
+                <dd>{produitTraduit.origine}</dd>
               </div>
             </dl>
 
@@ -76,33 +80,33 @@ function ProductDetails({ ajouterAuPanier }) {
 
             <div className="actions">
               <button type="button" className="btn btn-primaire" onClick={handleAjouter}>
-                Ajouter au panier
+                {t.product.addToCart}
               </button>
               <button type="button" className="btn btn-secondaire" onClick={() => navigate('/boutique')}>
-                Retour à la boutique
+                {t.product.backToShop}
               </button>
             </div>
-            <p className="note">Produit de démonstration.</p>
+            <p className="note">{t.product.demoNote}</p>
           </div>
         </div>
 
         <div className="blocs-details">
           <div className="bloc">
-            <h3>Dimensions</h3>
-            <p>{produit.dimensions}</p>
+            <h3>{t.product.dimensions}</h3>
+            <p>{produitTraduit.dimensions}</p>
           </div>
           <div className="bloc">
-            <h3>Matériaux et entretien</h3>
-            <p>{produit.materiau}. {produit.entretien}</p>
+            <h3>{t.product.materialsCare}</h3>
+            <p>{produitTraduit.materiau}. {produitTraduit.entretien}</p>
           </div>
           <div className="bloc">
-            <h3>Savoir-faire et origine</h3>
-            <p>{produit.savoirFaire}</p>
+            <h3>{t.product.craftOrigin}</h3>
+            <p>{produitTraduit.savoirFaire}</p>
           </div>
         </div>
 
         <section className="similaires">
-          <h2>Produits similaires</h2>
+          <h2>{t.product.similarTitle}</h2>
           <div className="grille-produits">
             {similaires.map((element) => (
               <ProductCard key={element.id} produit={element} />

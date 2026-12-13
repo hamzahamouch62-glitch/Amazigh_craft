@@ -78,18 +78,29 @@ svg { display: block; }
 .nav-lien:hover { color: var(--terracotta); }
 .nav-lien.actif { color: var(--terracotta); border-bottom-color: var(--terracotta); }
 .header-outils { display: flex; align-items: center; gap: 20px; }
-.langues { display: flex; gap: 2px; }
-.langues button {
-  padding: 4px 6px;
+.langue-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+  background: var(--blanc);
+  color: var(--vert);
+  transition: border-color 0.2s;
+}
+.langue-select-wrap:hover, .langue-select-wrap:focus-within { border-color: var(--terracotta); }
+.langue-icone { flex-shrink: 0; color: var(--terracotta); }
+.langue-select {
   border: none;
-  background: none;
+  background: transparent;
+  font-family: inherit;
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  color: #8A857B;
+  color: var(--vert);
   cursor: pointer;
+  outline: none;
 }
-.langues button.actif { color: var(--vert); text-decoration: underline; }
 .panier-lien { position: relative; display: inline-flex; color: var(--vert); }
 .panier-badge {
   position: absolute;
@@ -120,12 +131,14 @@ svg { display: block; }
 }
 
 .logo { display: flex; align-items: center; gap: 12px; }
+.logo-symbole { width: 48px; height: 48px; object-fit: contain; border-radius: 8px; flex-shrink: 0; }
 .logo-trait { fill: none; stroke: var(--vert); stroke-width: 2.5; }
 .logo-losange { fill: var(--terracotta); }
 .logo-texte { display: flex; flex-direction: column; line-height: 1.15; }
 .logo-nom { font-family: var(--police-titre); font-size: 22px; font-weight: 700; letter-spacing: 0.12em; color: var(--vert); }
 .logo-craft { color: var(--terracotta); }
 .logo-baseline { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #7A756B; }
+.logo-sombre .logo-symbole { background: var(--creme); padding: 2px; }
 .logo-sombre .logo-trait { stroke: var(--creme); }
 .logo-sombre .logo-losange { fill: var(--or); }
 .logo-sombre .logo-nom { color: var(--creme); }
@@ -136,14 +149,15 @@ svg { display: block; }
 .hero-grille { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
 .hero-texte h1 { margin: 14px 0 20px; font-size: 44px; }
 .hero-texte p { max-width: 520px; margin-bottom: 32px; font-size: 18px; }
-.hero-visuel { display: flex; justify-content: center; padding: 32px; border-radius: 240px 240px 24px 24px; background: var(--creme-fonce); }
+.hero-visuel { display: flex; justify-content: center; padding: 14px; border-radius: 240px 240px 24px 24px; background: var(--creme-fonce); }
 .hero-visuel svg { width: 100%; max-width: 260px; height: auto; }
+.hero-visuel img { width: 100%; max-width: 340px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 220px 220px 18px 18px; display: block; }
 
 .section { padding: 72px 0; }
 .section h2 { margin-bottom: 40px; font-size: 36px; text-align: center; }
 .section-claire { background: var(--blanc); }
 
-.grille-categories { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.grille-categories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .carte-categorie {
   padding: 14px 14px 18px;
   border: 1px solid var(--bordure);
@@ -154,7 +168,7 @@ svg { display: block; }
   transition: transform 0.2s, border-color 0.2s;
 }
 .carte-categorie:hover { transform: translateY(-4px); border-color: var(--terracotta); }
-.carte-categorie svg { width: 100%; height: auto; border-radius: 10px; margin-bottom: 14px; }
+.carte-categorie svg, .carte-categorie img { width: 100%; height: auto; border-radius: 10px; margin-bottom: 14px; }
 .carte-categorie h3 { font-size: 18px; }
 
 .grille-produits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
@@ -167,7 +181,8 @@ svg { display: block; }
   background: var(--blanc);
 }
 .produit-image { display: block; background: var(--creme-fonce); }
-.illustration { width: 100%; height: auto; }
+.illustration { width: 100%; height: auto; display: block; }
+img.illustration { aspect-ratio: 1 / 1; object-fit: cover; }
 .carte-corps { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 18px; }
 .carte-corps h3 { font-size: 18px; }
 .carte-corps .btn { margin-top: auto; }
@@ -277,7 +292,8 @@ svg { display: block; }
   border-radius: var(--rayon);
   background: var(--blanc);
 }
-.article-image { overflow: hidden; border-radius: 10px; }
+.article-image { width: 96px; height: 96px; overflow: hidden; border-radius: 10px; background: var(--creme-fonce); }
+.article-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .article-infos h3 { font-size: 18px; }
 .article-infos p { font-size: 14px; }
 .article-soustotal { min-width: 100px; font-weight: 700; text-align: end; }
