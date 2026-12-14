@@ -8,7 +8,7 @@ function CartItem({ article, onRemove, onQuantityChange }) {
   const { t, trProduct } = useLanguage();
   const produitSource = produits.find((p) => p.id === article.id);
   const articleTraduit = trProduct(article);
-  const image = article.image || produitSource?.image;
+  const image = produitSource?.image || article.image;
 
   return (
     <div className="article-panier">

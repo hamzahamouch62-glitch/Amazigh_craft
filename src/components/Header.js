@@ -57,9 +57,10 @@ function Header({ nombreArticles, langue, setLangue }) {
           </div>
 
           <Link to="/panier" className="panier-lien" aria-label={t.nav.cartAria} onClick={fermerMenu}>
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M6 7h12l-1 13H7L6 7z" />
-              <path d="M9 7a3 3 0 0 1 6 0" />
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="9" cy="20" r="1.5" />
+              <circle cx="19" cy="20" r="1.5" />
+              <path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6L23 7H6" />
             </svg>
             {nombreArticles > 0 && <span className="panier-badge">{nombreArticles}</span>}
           </Link>

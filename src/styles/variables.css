@@ -12,5 +12,5 @@
   --police-titre: 'Playfair Display', Georgia, serif;
   --police-texte: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --rayon: 14px;
-  --largeur: 1200px;
+  --largeur: 100%;
 }

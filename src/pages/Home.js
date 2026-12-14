@@ -44,18 +44,23 @@ function Home() {
   return (
     <div className="page-accueil">
       <section className="hero">
-        <div className="conteneur hero-grille">
-          <div className="hero-texte">
-            <span className="etiquette">{t.home.eyebrow}</span>
-            <h1>{t.home.heroTitle}</h1>
-            <p>{t.home.heroDesc}</p>
-            <button type="button" className="btn btn-primaire" onClick={() => navigate('/boutique')}>
-              {t.home.heroCta}
-            </button>
-          </div>
-          <div className="hero-visuel">
-            <img src={heroPhoto} alt={t.home.heroImgAlt} />
-          </div>
+        <img className="hero-fond" src={heroPhoto} alt={t.home.heroImgAlt} />
+        <div className="conteneur hero-contenu">
+          <span className="etiquette etiquette-or">{t.home.eyebrow}</span>
+          <h1>{t.home.heroTitle}</h1>
+          <p>{t.home.heroDesc}</p>
+          <ul className="hero-mots">
+            {categories.map((categorie) => (
+              <li key={categorie}>
+                <button type="button" onClick={() => navigate('/boutique', { state: { categorie } })}>
+                  {trCategory(categorie)}
+                </button>
+              </li>
+            ))}
+          </ul>
+          <button type="button" className="btn btn-or" onClick={() => navigate('/boutique')}>
+            {t.home.heroCta}
+          </button>
         </div>
       </section>
 
