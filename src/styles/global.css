@@ -61,6 +61,13 @@ svg { display: block; }
   z-index: 20;
   background: var(--creme);
   border-bottom: 1px solid var(--bordure);
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+.header.compact {
+  background: rgba(245, 240, 230, 0.82);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 6px 24px rgba(53, 76, 60, 0.14);
 }
 .header-contenu {
   display: flex;
@@ -68,7 +75,12 @@ svg { display: block; }
   justify-content: space-between;
   gap: 24px;
   min-height: 92px;
+  transition: min-height 0.3s;
 }
+.header.compact .header-contenu { min-height: 64px; }
+.header .logo-symbole { height: 66px; transition: height 0.3s, transform 0.3s; }
+.header.compact .logo-symbole { height: 44px; }
+.header-logo:hover .logo-symbole { transform: scale(1.05); }
 .nav { display: flex; align-items: center; gap: 32px; }
 .nav-lien {
   padding: 6px 0;
@@ -133,7 +145,7 @@ svg { display: block; }
 .logo { display: inline-flex; align-items: center; }
 .logo-symbole { height: 78px; width: auto; max-width: 280px; object-fit: contain; display: block; mix-blend-mode: multiply; }
 .logo-sombre .logo-symbole {
-  height: 82px;
+  height: 72px;
   background: var(--creme);
   padding: 6px 12px;
   border-radius: 10px;
@@ -352,8 +364,14 @@ img.illustration { aspect-ratio: 1 / 1; object-fit: cover; }
   .conteneur { padding: 0 16px; }
   .header-contenu { min-height: 76px; gap: 12px; }
   .header-outils { gap: 12px; }
-  .logo-symbole { height: 50px; }
-  .logo-sombre .logo-symbole { height: 56px; }
+  .header.compact .header-contenu { min-height: 58px; }
+  .header .logo-symbole { height: 36px; }
+  .header.compact .logo-symbole { height: 31px; }
+  .header-contenu, .header-outils { gap: 8px; }
+  .langue-icone { display: none; }
+  .langue-select-wrap { padding: 6px; }
+  .langue-select { font-size: 12px; }
+  .logo-sombre .logo-symbole { height: 60px; }
   .burger { display: inline-flex; align-items: center; justify-content: center; }
   .nav {
     display: none;
@@ -385,4 +403,15 @@ img.illustration { aspect-ratio: 1 / 1; object-fit: cover; }
 
 @media (max-width: 420px) {
   .grille-produits, .grille-categories { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 359px) {
+  .langue-select { width: 64px; }
+}
+
+@media (min-width: 640px) and (max-width: 799px) {
+  .header .logo-symbole { height: 44px; }
+  .header.compact .logo-symbole { height: 38px; }
+  .header-contenu, .header-outils { gap: 12px; }
+  .nav { gap: 14px; font-size: 14px; }
 }

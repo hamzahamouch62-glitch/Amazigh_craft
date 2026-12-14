@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import Logo from './Logo';
 import { useLanguage } from '../context/LanguageContext';
@@ -12,12 +12,23 @@ const languesDisponibles = [
 function Header({ nombreArticles, langue, setLangue }) {
   const [menuOuvert, setMenuOuvert] = useState(false);
   const { t } = useLanguage();
+  const [compact, setCompact] = useState(false);
+
+  // Deux seuils différents pour éviter que le header clignote près de la limite
+  useEffect(() => {
+    const surDefilement = () => {
+      setCompact((actuel) => (actuel ? window.scrollY > 20 : window.scrollY > 80));
+    };
+    surDefilement();
+    window.addEventListener('scroll', surDefilement, { passive: true });
+    return () => window.removeEventListener('scroll', surDefilement);
+  }, []);
 
   const classeLien = ({ isActive }) => (isActive ? 'nav-lien actif' : 'nav-lien');
   const fermerMenu = () => setMenuOuvert(false);
 
   return (
-    <header className="header">
+    <header className={compact ? 'header compact' : 'header'}>
       <div className="conteneur header-contenu">
         <Link to="/" className="header-logo" onClick={fermerMenu} aria-label={t.nav.logoAria}>
           <Logo />

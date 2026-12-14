@@ -1,4 +1,4 @@
-import logoImage from '../assets/photos/Amazigh Craft Heritage Logo.png';
+import logoImage from '../assets/photos/logo-header.png';
 
 function Logo({ sombre }) {
   return (
